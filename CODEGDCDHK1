@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f2e9">
+  <title>Di sản trong tim | Tự hào và tiếp nối</title>
+
+  <!-- Font hỗ trợ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8f3eb;
+      --paper: #fffdf8;
+      --ink: #263449;
+      --muted: #697586;
+      --accent: #a84f3d;
+      --accent-light: #f2ded3;
+      --gold: #bd9456;
+      --line: #e9dfd1;
+      --shadow: 0 12px 35px rgba(57, 43, 28, .09);
+    }
+
+    body.dark {
+      --bg: #171d28;
+      --paper: #222c3a;
+      --ink: #f1eee8;
+      --muted: #b6bdc8;
+      --accent: #e5a08c;
+      --accent-light: #49343a;
+      --gold: #d5b477;
+      --line: #394555;
+      --shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      letter-spacing: 0;
+      font-kerning: normal;
+      font-variant-ligatures: normal;
+      -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1, h2, h3, p, blockquote {
+      margin-top: 0;
+    }
+
+    h1, h2, h3,
+    .hero-quote,
+    .quote-panel blockquote,
+    .step strong {
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+      letter-spacing: 0;
+      font-kerning: normal;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--accent);
+      z-index: 1000;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 3px 15px rgba(0,0,0,.03);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: .2px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn, .menu-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      max-width: 1160px;
+      margin: auto;
+      padding: 75px 24px 55px;
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 15px;
+    }
+
+    .hero-quote {
+      margin-top: 28px;
+      padding-left: 18px;
+      border-left: 3px solid var(--gold);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-image {
+      background: var(--paper);
+      padding: 13px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transform: rotate(1deg);
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: zoom-in;
+    }
+
+    .image-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 12px 0 3px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 65px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      margin-bottom: 30px;
+    }
+
+    .section-number {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(25px, 3vw, 35px);
+      line-height: 1.4;
+      margin: 8px 0 10px;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .quote-panel {
+      background: var(--accent-light);
+      padding: 32px;
+      border-radius: 18px;
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .quote-panel blockquote {
+      font-size: clamp(19px, 3vw, 27px);
+      line-height: 1.65;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .quote-panel p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 15px 0 0;
+    }
+
+    .landmark-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .landmark {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .landmark .symbol {
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .landmark h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .landmark p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .action-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 18px;
+    }
+
+    .action-item input {
+      margin-top: 6px;
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .action-item span {
+      color: var(--muted);
+    }
+
+    .action-item input:checked + span {
+      text-decoration: line-through;
+      opacity: .6;
+    }
+
+    .action-count {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .members {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .member {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .member strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .member small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 70px 20px;
+      background: var(--accent-light);
+      border-radius: 20px;
+      margin: 20px 0 65px;
+    }
+
+    .closing h2 {
+      color: var(--accent);
+      font-size: clamp(25px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
+
+    .closing p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .copy-btn {
+      margin-top: 18px;
+      border: 0;
+      background: var(--accent);
+      color: white;
+      border-radius: 30px;
+      padding: 11px 19px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 32px;
+    }
+
+    @media (max-width: 800px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+        gap: 30px;
+      }
+
+      .hero-image {
+        max-width: 600px;
+        margin: auto;
+      }
+
+      .landmark-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        font-size: 14px;
+      }
+
+      .card-grid,
+      .members {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .hero {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .quote-panel {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#home">HỒN VIỆT TIẾP BƯỚC</a>
+
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#overview">Tổng quan</a>
+        <a href="#idea">Ý tưởng</a>
+        <a href="#heritage">Di sản</a>
+        <a href="#message">Thông điệp</a>
+        <a href="#action">Hành động</a>
+        <a href="#team">Nhóm thực hiện</a>
+      </nav>
+
+      <button class="theme-btn" id="themeBtn">☾ Giao diện tối</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Dự án GDCD · Năm học 2026–2027</div>
+        <h1>DI SẢN<br>TRONG <span>TIM</span></h1>
+        <p class="hero-desc">
+          Mỗi di sản là một câu chuyện được thời gian gìn giữ.
+          Mỗi thế hệ là một người tiếp nối câu chuyện ấy.
+          Hãy cùng chúng mình khám phá, trân trọng và lan tỏa
+          những giá trị văn hóa của quê hương Đà Nẵng.
+        </p>
+        <div class="hero-quote">
+          “Tự hào về di sản – Tiếp bước bằng hành động.”
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="poster-da-nang.png" alt="Poster Di sản trong tim"
+             onclick="openModal(this.src)">
+        <p class="image-caption">Sản phẩm dự án của nhóm Hồn Việt Tiếp Bước</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="overview">
+        <div class="section-heading">
+          <div class="section-number">01 · TỔNG QUAN</div>
+          <h2>Về dự án của chúng mình</h2>
+          <p>
+            Dự án hướng đến việc nâng cao nhận thức của học sinh
+            về giá trị của di sản văn hóa và trách nhiệm gìn giữ
+            những nét đẹp truyền thống.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Chủ đề</h3>
+            <p>Di sản trong tim – Tự hào và tiếp nối.</p>
+          </article>
+          <article class="card">
+            <h3>Mục tiêu</h3>
+            <p>Khơi dậy tình yêu quê hương, niềm tự hào và ý thức bảo tồn di sản.</p>
+          </article>
+          <article class="card">
+            <h3>Đối tượng hướng đến</h3>
+            <p>Học sinh, gia đình và cộng đồng địa phương.</p>
+          </article>
+          <article class="card">
+            <h3>Sản phẩm</h3>
+            <p>Poster kết hợp mô hình sáng tạo cùng nội dung giới thiệu và lan tỏa thông điệp.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="idea">
+        <div class="section-heading">
+          <div class="section-number">02 · Ý TƯỞNG</div>
+          <h2>Điều gì đã truyền cảm hứng cho chúng mình?</h2>
+          <p>
+            Di sản không chỉ nằm trong sách vở hay những công trình cổ kính.
+            Di sản còn hiện diện trong nếp sống, ký ức và tình yêu quê hương.
+          </p>
+        </div>
+
+        <div class="quote-panel">
+          <blockquote>
+            “Di sản không chỉ là những gì cha ông để lại,
+            mà còn là những gì thế hệ hôm nay có trách nhiệm gìn giữ.”
+          </blockquote>
+          <p>Ý tưởng chủ đạo của sản phẩm</p>
+        </div>
+
+        <p>
+          Từ suy nghĩ ấy, nhóm lựa chọn hình thức poster kết hợp mô hình
+          sáng tạo nhằm thể hiện sự kết nối giữa quá khứ, hiện tại và tương lai.
+          Những hình ảnh quen thuộc của Đà Nẵng được đưa vào sản phẩm
+          như một lời nhắc nhở về giá trị văn hóa nơi mình đang sống.
+        </p>
+      </section>
+
+      <section class="section" id="heritage">
+        <div class="section-heading">
+          <div class="section-number">03 · DI SẢN ĐÀ NẴNG</div>
+          <h2>Những dấu ấn của quê hương</h2>
+          <p>
+            Đà Nẵng không chỉ được biết đến bởi nhịp sống hiện đại,
+            mà còn mang trong mình những giá trị lịch sử và văn hóa đáng tự hào.
+          </p>
+        </div>
+
+        <div class="landmark-list">
+          <article class="landmark">
+            <div class="symbol">🏛️</div>
+            <h3>Thành Điện Hải</h3>
+            <p>
+              Di tích lịch sử gắn với cuộc kháng chiến chống liên quân
+              Pháp – Tây Ban Nha tại Đà Nẵng.
+            </p>
+          </article>
+
+          <article class="landmark">
+            <div class="symbol">🗿</div>
+            <h3>Danh thắng Ngũ Hành Sơn</h3>
+            <p>
+              Quần thể danh thắng nổi tiếng với cảnh quan thiên nhiên,
+              hang động và những giá trị văn hóa tâm linh.
+            </p>
+          </article>
+
+          <article class="landmark">
+            <div class="symbol">🏺</div>
+            <h3>Bảo tàng Điêu khắc Chăm</h3>
+            <p>
+              Nơi lưu giữ nhiều tác phẩm điêu khắc Chăm quý giá,
+              góp phần bảo tồn dấu ấn văn hóa đặc sắc.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="message">
+        <div class="section-heading">
+          <div class="section-number">04 · THÔNG ĐIỆP</div>
+          <h2>Điều chúng mình muốn gửi gắm</h2>
+        </div>
+
+        <div class="quote-panel">
+          <blockquote>
+            “Một dân tộc biết trân trọng quá khứ
+            sẽ có thêm sức mạnh để xây dựng tương lai.”
+          </blockquote>
+        </div>
+
+        <p>
+          Gìn giữ di sản không phải là nhiệm vụ của riêng ai.
+          Đó là trách nhiệm chung của mỗi người, đặc biệt là thế hệ trẻ.
+          Chúng mình tin rằng tình yêu di sản có thể bắt đầu từ những
+          việc rất nhỏ: tìm hiểu lịch sử, ứng xử văn minh tại di tích,
+          bảo vệ cảnh quan và chia sẻ những giá trị tốt đẹp đến mọi người.
+        </p>
+      </section>
+
+      <section class="section" id="action">
+        <div class="section-heading">
+          <div class="section-number">05 · HÀNH ĐỘNG</div>
+          <h2>Chúng ta có thể làm gì?</h2>
+          <p>
+            Hãy bắt đầu từ những hành động nhỏ để góp phần gìn giữ
+            những giá trị lớn lao.
+          </p>
+        </div>
+
+        <div class="action-count" id="actionCount">Bạn đã hoàn thành 0/5 hành động.</div>
+
+        <div class="action-list">
+          <label class="action-item">
+            <input type="checkbox">
+            <span>Tìm hiểu lịch sử và ý nghĩa của các di sản địa phương.</span>
+          </label>
+          <label class="action-item">
+            <input type="checkbox">
+            <span>Không xả rác, vẽ bậy hoặc làm hư hại các di tích.</span>
+          </label>
+          <label class="action-item">
+            <input type="checkbox">
+            <span>Giữ thái độ lịch sự, tôn trọng khi tham quan di tích.</span>
+          </label>
+          <label class="action-item">
+            <input type="checkbox">
+            <span>Chia sẻ những câu chuyện văn hóa có ý nghĩa đến bạn bè.</span>
+          </label>
+          <label class="action-item">
+            <input type="checkbox">
+            <span>Chủ động tham gia các hoạt động bảo tồn và phát huy di sản.</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section" id="team">
+        <div class="section-heading">
+          <div class="section-number">06 · NHÓM THỰC HIỆN</div>
+          <h2>Những người viết tiếp câu chuyện</h2>
+          <p>
+            Sản phẩm được thực hiện bằng sự đóng góp, sáng tạo
+            và tinh thần hợp tác của các thành viên.
+          </p>
+        </div>
+
+        <div class="members">
+          <div class="member">
+            <strong>Võ Minh Tiến</strong>
+            <small>Nhóm trưởng</small>
+          </div>
+          <div class="member">
+            <strong>Phạm Trần Thủy Tiên</strong>
+            <small>Thành viên</small>
+          </div>
+          <div class="member">
+            <strong>Võ Hoàng Bảo Lâm</strong>
+            <small>Thành viên</small>
+          </div>
+          <div class="member">
+            <strong>Trần Gia Hưng</strong>
+            <small>Thành viên</small>
+          </div>
+          <div class="member">
+            <strong>Phan Thị Ngọc Huyền</strong>
+            <small>Thành viên</small>
+          </div>
+          <div class="member">
+            <strong>Lương Bảo Ngọc</strong>
+            <small>Thành viên</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2>Di sản trong tim – Tự hào và tiếp nối</h2>
+        <p>
+          Quá khứ trao cho chúng ta những giá trị đáng quý.
+          Hiện tại trao cho chúng ta cơ hội gìn giữ.
+          Và tương lai sẽ là nơi những giá trị ấy tiếp tục được lan tỏa.
+        </p>
+        <button class="copy-btn" id="copyBtn">
+          Sao chép thông điệp
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Dự án GDCD lớp 7 · Năm học 2026–2027<br>
+    Nhóm Hồn Việt Tiếp Bước
+  </footer>
+
+  <div class="modal" id="imageModal" onclick="closeModal()">
+    <button class="modal-close" aria-label="Đóng">&times;</button>
+    <img id="modalImage" src="" alt="Poster phóng to">
+  </div>
+
+  <script>
+    // Chuyển đổi giao diện sáng / tối
+    const themeBtn = document.getElementById("themeBtn");
+
+    function updateThemeButton() {
+      themeBtn.textContent = document.body.classList.contains("dark")
+        ? "☀ Giao diện sáng"
+        : "☾ Giao diện tối";
+    }
+
+    if (localStorage.getItem("heritage-theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    updateThemeButton();
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      localStorage.setItem(
+        "heritage-theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+      );
+
+      updateThemeButton();
+    });
+
+    // Menu trên điện thoại
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Thanh tiến trình cuộn trang
+    window.addEventListener("scroll", () => {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const progress = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+      document.getElementById("progress").style.width = progress + "%";
+    });
+
+    // Phóng to poster
+    function openModal(src) {
+      document.getElementById("modalImage").src = src;
+      document.getElementById("imageModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("imageModal").classList.remove("show");
+    }
+
+    // Đếm số hành động đã hoàn thành
+    const checkboxes = document.querySelectorAll(".action-item input");
+    const actionCount = document.getElementById("actionCount");
+
+    function updateActionCount() {
+      const completed = [...checkboxes].filter(item => item.checked).length;
+      actionCount.textContent =
+        `Bạn đã hoàn thành ${completed}/${checkboxes.length} hành động.`;
+    }
+
+    checkboxes.forEach(item => {
+      item.addEventListener("change", updateActionCount);
+    });
+
+    // Sao chép thông điệp
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const message =
+        "Di sản trong tim – Tự hào và tiếp nối. " +
+        "Hãy cùng gìn giữ những giá trị văn hóa của quê hương!";
+
+      try {
+        await navigator.clipboard.writeText(message);
+        document.getElementById("copyBtn").textContent = "Đã sao chép!";
+      } catch {
+        document.getElementById("copyBtn").textContent =
+          "Không thể sao chép trên trình duyệt này";
+      }
+    });
+  </script>
+</body>
+</html>
